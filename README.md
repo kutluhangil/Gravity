@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/hero.svg" alt="Cosmic Flow — collaborative curl-noise particle painting with gravity wells" width="100%">
+<img src="docs/media/hero.svg" alt="Cosmic Flow — particles streaming along a curl field from two players' cursors, an attractor pulling a spiral in and a repulsor pushing rings out" width="100%">
 
 <p>
   <a href="https://cosmic-flow-dun.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-make%20light-ff7ae0?style=for-the-badge&labelColor=040311"></a>
@@ -59,6 +59,36 @@ On the Vercel demo only the static client runs, so the sandbox is single-player 
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
+## The shared field
+
+The relay is deliberately small: an Express server with a `ws` socket that knows only cursors and force fields. Every 50 ms (20 Hz) it broadcasts a `sync` with every player's cursor and every live field, and drops any field older than 10.5 s.
+
+| Message | Direction | Carries |
+|---|---|---|
+| `init` | server → you | Your id, colour, and the current players and fields |
+| `player_joined` · `player_left` | server → everyone | Someone arrived or disconnected |
+| `cursor` | you → server | Your pointer position |
+| `add_force` | you → server | A new attractor or repulsor at a point |
+| `force_added` | server → everyone | The field, tagged with its owner's colour |
+| `sync` | server → everyone, 20 Hz | All cursors and live fields |
+
+Particles themselves never cross the wire. Each client simulates its own swarm against the shared fields, so the network carries a few hundred bytes a tick no matter how many particles are on screen.
+
+<img src="docs/media/divider.svg" width="100%" alt="">
+
+## Controls
+
+| Setting | Options |
+|---|---|
+| Field | Attractor or repulsor, dropped where you click |
+| Palette | `default` · `fire` · `ocean` · `neon` |
+| Background | `gradient` · `starfield` · `fluid` |
+| Quality | `performance` · `balanced` · `cinematic` |
+| FPS target | 30 · 60 · unlimited, with a live FPS readout |
+| Extras | Ghost trails, global gravity, audio on/off, screenshot, save and load scene |
+
+<img src="docs/media/divider.svg" width="100%" alt="">
+
 ## Türkçe özet
 
 **Cosmic Flow**, imlecinin 15.000'e kadar parçacık saçtığı, gerçek zamanlı ve çok oyunculu bir WebGL oyuncağı. Parçacıklar curl-noise akışıyla hareket ediyor; çekici ve itici kütleçekim kuyuları bırakarak akışı herkes için bükebiliyorsun. Küçük bir WebSocket sunucusu imleçleri ve kuvvet alanlarını saniyede 20 kez paylaştırıyor. Hiçbir şey kaydedilmiyor; sanat o anda yaşıyor.
@@ -84,5 +114,5 @@ server.ts         Express + ws relay
 <div align="center">
 <br>
 <a href="https://github.com/kutluhangil"><img src="docs/media/signature.svg" width="100%" alt="Built by kutluhangil"></a>
-<sub>Move your mouse. Make light.</sub>
+<sub>Move your mouse. Make light. · the players in the banner are illustrative.</sub>
 </div>
