@@ -3,7 +3,7 @@
 <img src="docs/media/hero.svg" alt="Cosmic Flow — particles streaming along a curl field from two players' cursors, an attractor pulling a spiral in and a repulsor pushing rings out" width="100%">
 
 <p>
-  <a href="https://cosmic-flow-dun.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-make%20light-ff7ae0?style=for-the-badge&labelColor=040311"></a>
+  <a href="https://gravity.kutluhangil.dev"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-make%20light-ff7ae0?style=for-the-badge&labelColor=040311"></a>
   <img alt="React Three Fiber" src="https://img.shields.io/badge/R3F-instanced%20particles-6ef0ff?style=for-the-badge&labelColor=040311">
   <img alt="WebSockets" src="https://img.shields.io/badge/WebSockets-20%20Hz-ffd36e?style=for-the-badge&labelColor=040311">
   <img alt="Web Audio" src="https://img.shields.io/badge/Web%20Audio-reactive%20drone-ff7ae0?style=for-the-badge&labelColor=040311">
